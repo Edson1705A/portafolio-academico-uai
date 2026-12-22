@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio - Informática para la Toma de Decisiones</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Inter:wght@400;600&family=Fira+Code&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: #070B14;
+            --bg-panel: #0E1524;
+            --bg-bento: #0D1422;
+            --text-main: #E2E8F0;
+            --text-muted: #94A3B8;
+            --accent-secondary: #F59E0B;
+            --u1-color: #00FFCC;
+            --u2-color: #00FF66;
+            --u3-color: #FF5500;
+            --border-soft: rgba(255,255,255,0.09);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: var(--bg-base);
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 2rem 2rem;
+        }
+
+        /* ===== BARRA SUPERIOR ===== */
+        .topbar {
+            width: 100%; max-width: 1100px; display: flex; justify-content: space-between; align-items: center;
+            padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;
+        }
+        .topbar-logo { display: flex; align-items: center; gap: 0.7rem; }
+        .topbar-logo .logo-cuadro { background: #FFFFFF; color: #070B14; font-family: 'Rajdhani'; font-weight: bold; font-size: 0.85rem; padding: 4px 8px; letter-spacing: 1px; }
+        .topbar-logo span { font-family: 'Rajdhani'; font-weight: 700; letter-spacing: 1.5px; font-size: 1rem; }
+        .topbar-nav { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        .topbar-nav button {
+            background: transparent; color: var(--text-muted); border: 1px solid transparent; padding: 0.4rem 0.9rem;
+            font-family: 'Rajdhani'; font-weight: bold; font-size: 0.85rem; letter-spacing: 1px; cursor: pointer; transition: all 0.2s;
+        }
+        .topbar-nav button:hover { color: var(--text-main); }
+        .topbar-nav button.activo { background: var(--u1-color); color: #000; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); }
+
+        .app-container { width: 100%; max-width: 1100px; display: none; animation: fadeIn 0.5s ease; }
+        .app-container.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .btn-volver {
+            background: transparent; color: var(--text-muted); border: 1px solid var(--text-muted);
+            padding: 0.5rem 1rem; font-family: 'Rajdhani', sans-serif; font-weight: bold;
+            cursor: pointer; margin-bottom: 1.5rem; transition: all 0.3s; text-transform: uppercase;
+        }
+        .btn-volver:hover { color: var(--accent-secondary); border-color: var(--accent-secondary); }
+
+        /* ===== PORTADA ===== */
+        .portada-hero { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+        @media (min-width: 900px) { .portada-hero { grid-template-columns: 1fr 320px; } }
+        .badge-estado {
+            display: inline-block; background: rgba(245, 158, 11, 0.12); border: 1px solid var(--accent-secondary);
+            color: var(--accent-secondary); font-family: 'Fira Code'; font-size: 0.75rem; letter-spacing: 1px;
+            padding: 0.3rem 0.8rem; margin-bottom: 1rem;
+        }
+        .portada-facultad { font-family: 'Rajdhani'; color: var(--text-muted); font-size: 0.8rem; letter-spacing: 2px; margin-bottom: 0.4rem; }
+        .portada-titulo { font-family: 'Rajdhani', sans-serif; font-size: 3rem; color: var(--u1-color); text-shadow: 0 0 18px rgba(0, 255, 204, 0.35); line-height: 1; margin-bottom: 0.4rem; }
+        .portada-subtitulo { font-family: 'Rajdhani'; font-size: 1.15rem; color: var(--text-muted); margin-bottom: 1.2rem; }
+        .datos-caja {
+            background: rgba(17, 24, 39, 0.7); border: 1px solid rgba(255,255,255,0.08);
+            border-left: 3px solid var(--u1-color); padding: 1rem 1.2rem; margin-bottom: 1.5rem;
+        }
+        .datos-caja p { font-family: 'Fira Code'; font-size: 0.82rem; color: var(--u1-color); line-height: 1.9; }
+        .datos-caja p span { color: var(--text-main); }
+        .portada-botones { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1.5rem; }
+        .btn-iniciar, .btn-secundario {
+            background: transparent; color: var(--u1-color); border: 1px solid var(--u1-color);
+            padding: 0.7rem 1.6rem; font-family: 'Rajdhani', sans-serif; font-size: 0.95rem; font-weight: bold;
+            cursor: pointer; text-transform: uppercase; letter-spacing: 1.5px; transition: all 0.3s;
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+        }
+        .btn-iniciar { background: var(--u1-color); color: #000; }
+        .btn-secundario { color: var(--text-main); border-color: rgba(255,255,255,0.25); }
+        .btn-iniciar:hover { box-shadow: 0 0 20px rgba(0, 255, 204, 0.4); }
+        .btn-secundario:hover { border-color: var(--accent-secondary); color: var(--accent-secondary); }
+
+        .progreso-wrap { margin-bottom: 2rem; }
+        .progreso-label { display: flex; justify-content: space-between; font-family: 'Fira Code'; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.4rem; }
+        .progreso-label strong { color: var(--text-main); }
+        .progreso-barra { height: 6px; background: rgba(255,255,255,0.08); overflow: hidden; }
+        .progreso-fill { height: 100%; background: linear-gradient(90deg, var(--u1-color), var(--u2-color)); transition: width 0.6s ease; }
+
+        .foto-panel {
+            background: var(--bg-panel); border: 1px solid rgba(255,255,255,0.1); padding: 1rem;
+            clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
+            display: flex; flex-direction: column; gap: 0.8rem; align-self: start;
+        }
+        .foto-panel img { width: 100%; height: auto; object-fit: cover; display: block; border: 1px solid rgba(0,255,204,0.25); }
+        .foto-panel .foto-nombre { font-family: 'Rajdhani'; font-weight: bold; font-size: 1.05rem; letter-spacing: 1px; color: var(--text-main); }
+        .foto-panel .foto-rol { font-family: 'Fira Code'; font-size: 0.72rem; color: var(--text-muted); }
+
+        .intro-bloque {
+            background: linear-gradient(145deg, #111827, #0a0f1a); border: 1px solid rgba(0,255,204,0.2);
+            border-left: 4px solid var(--u1-color); padding: 2rem; margin-top: 2rem;
+            clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
+        }
+        .intro-bloque .intro-kicker { font-family: 'Fira Code'; font-size: 0.75rem; letter-spacing: 2px; color: var(--u1-color); margin-bottom: 0.3rem; }
+        .intro-bloque h3 { font-family: 'Rajdhani'; font-size: 1.4rem; color: var(--text-main); margin-bottom: 1rem; letter-spacing: 1px; }
+        .intro-bloque p { font-size: 0.92rem; line-height: 1.7; color: var(--text-muted); margin-bottom: 0.9rem; }
+        .intro-bloque p:last-child { margin-bottom: 0; }
+
+        /* ===== UNIDADES ===== */
+        .unidades-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+        .unidad-panel { background: var(--bg-panel); border: 1px solid rgba(255,255,255,0.1); padding: 2rem; cursor: pointer; transition: all 0.3s ease; display: flex; justify-content: space-between; align-items: center; }
+        .unidad-panel.u1:hover { border-color: var(--u1-color); box-shadow: 0 0 20px rgba(0, 255, 204, 0.2); }
+        .unidad-panel.u2:hover { border-color: var(--u2-color); box-shadow: 0 0 20px rgba(0, 255, 102, 0.2); }
+        .unidad-panel.u3:hover { border-color: var(--u3-color); box-shadow: 0 0 20px rgba(255, 85, 0, 0.2); }
+        .unidad-info h2 { font-family: 'Rajdhani', sans-serif; font-size: 2rem; color: var(--text-main); margin-bottom: 0.5rem; }
+        .unidad-info p { color: var(--text-muted); font-size: 0.95rem; }
+        .unidad-panel.u1 .unidad-id { color: var(--u1-color); font-family: 'Fira Code'; font-size: 1.5rem; }
+        .unidad-panel.u2 .unidad-id { color: var(--u2-color); font-family: 'Fira Code'; font-size: 1.5rem; }
+        .unidad-panel.u3 .unidad-id { color: var(--u3-color); font-family: 'Fira Code'; font-size: 1.5rem; }
+
+        /* ===== SEMANAS ===== */
+        .semanas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+        .nivel-card { background: var(--bg-panel); border: 1px solid rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 8px; text-align: center; transition: all 0.3s ease; position: relative; overflow: hidden; }
+        .nivel-card.disponible::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background-color: var(--color-semana); box-shadow: 0 0 15px var(--color-semana); }
+        .nivel-card.disponible { cursor: pointer; }
+        .nivel-card.disponible:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.5), 0 0 20px var(--color-semana); border-color: var(--color-semana); }
+        .nivel-card.disponible .nivel-numero { color: var(--color-semana); font-size: 2.5rem; font-family: 'Rajdhani'; font-weight: bold; text-shadow: 0 0 10px var(--color-semana); }
+        .nivel-card.disponible .nivel-titulo { font-size: 0.9rem; color: var(--text-main); margin-top: 0.5rem; }
+        .nivel-card.bloqueado { opacity: 0.5; cursor: not-allowed; background: rgba(255,255,255,0.02); filter: grayscale(1); }
+        .nivel-card.bloqueado .nivel-numero { color: var(--text-muted); font-size: 2.5rem; font-family: 'Rajdhani'; }
+        .nivel-card.bloqueado .nivel-icono { font-size: 1.5rem; margin-top: 0.5rem; }
+        .nivel-card.bloqueado .nivel-titulo { font-size: 0.9rem; color: var(--text-muted); }
+
+        /* =========================================
+           DETALLE ESTILO BENTO GRID
+           ========================================= */
+        .detalle-wrap { --u-color: var(--u1-color); }
+        .detalle-badge {
+            display: inline-block; background: rgba(213, 0, 249, 0.12); border: 1px solid rgba(213, 0, 249, 0.55);
+            color: #E879F9; font-family: 'Fira Code'; font-size: 0.72rem; font-weight: bold;
+            letter-spacing: 1px; padding: 0.35rem 0.8rem; margin-bottom: 0.9rem; text-transform: uppercase;
+        }
+        .detalle-badge.completo { border-color: var(--u1-color); color: var(--u1-color); background: rgba(0,255,204,0.08); }
+        .detalle-badge.pendiente { border-color: var(--accent-secondary); color: var(--accent-secondary); background: rgba(245,158,11,0.08); }
+        .detalle-h1 {
+            font-family: 'Rajdhani', sans-serif; font-size: 2.1rem; line-height: 1.05; letter-spacing: 0.5px;
+            color: #FFFFFF; text-transform: uppercase; margin-bottom: 0.45rem;
+        }
+        .detalle-sub { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+
+        .bento-grid {
+            display: grid; gap: 1rem; grid-template-columns: 1fr;
+        }
+        @media (min-width: 760px) {
+            .bento-grid { grid-template-columns: 1fr 1fr; }
+            .bento-span-2 { grid-column: span 2; }
+        }
+        .bento-card {
+            background: linear-gradient(160deg, rgba(17, 26, 46, 0.92), rgba(10, 15, 28, 0.95));
+            border: 1px solid var(--border-soft);
+            border-top: 2px solid var(--u-color);
+            padding: 1.15rem 1.3rem;
+            clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+            position: relative;
+            display: flex; flex-direction: column; justify-content: flex-start;
+        }
+        .bento-label {
+            font-family: 'Fira Code', monospace; font-size: 0.68rem; font-weight: bold;
+            letter-spacing: 1.5px; color: var(--u-color); text-transform: uppercase; margin-bottom: 0.6rem;
+        }
+        .bento-valor { font-size: 0.96rem; line-height: 1.65; color: var(--text-main); }
+        .bento-valor.justificado { text-align: justify; }
+        .bento-subcampo { margin-top: 0.7rem; padding-top: 0.7rem; border-top: 1px dashed rgba(255,255,255,0.08); }
+        .bento-subcampo:first-of-type { margin-top: 0; padding-top: 0; border-top: none; }
+        .bento-mini-tag { font-family: 'Fira Code'; font-size: 0.65rem; color: var(--text-muted); letter-spacing: 1px; display: block; margin-bottom: 0.2rem; }
+        .pendiente { color: var(--accent-secondary); font-style: italic; font-family: 'Fira Code'; font-size: 0.85rem; }
+
+        /* Chips de herramientas */
+        .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .chip {
+            background: rgba(0, 255, 204, 0.06); border: 1px solid rgba(0, 255, 204, 0.45);
+            color: var(--text-main); padding: 0.32rem 0.75rem; font-family: 'Fira Code'; font-size: 0.78rem;
+            clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+        }
+
+        /* Galería de capturas dentro de Bento */
+        .capturas-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
+        @media (min-width: 600px) { .capturas-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); } }
+        .captura-item {
+            border: 1px solid rgba(255,255,255,0.1); background: #060A13; overflow: hidden;
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+        }
+        .captura-item img { width: 100%; height: auto; max-height: 320px; object-fit: contain; display: block; background: #060A13; }
+        .captura-caption {
+            padding: 0.4rem 0.65rem; font-family: 'Fira Code'; font-size: 0.68rem;
+            color: var(--text-muted); border-top: 1px solid rgba(255,255,255,0.06);
+            background: rgba(0,0,0,0.45);
+        }
+        .captura-placeholder {
+            height: 160px; display: flex; align-items: center; justify-content: center;
+            color: var(--text-muted); font-family: 'Fira Code'; font-size: 0.82rem;
+            border: 1px dashed rgba(255,255,255,0.15);
+        }
+
+        /* Archivo dentro de Bento */
+        .archivo-bento {
+            display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap;
+            background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.08);
+            padding: 0.75rem 0.9rem; margin-bottom: 0.6rem;
+        }
+        .archivo-nombre { font-family: 'Fira Code'; font-size: 0.84rem; font-weight: bold; color: var(--text-main); display: flex; align-items: center; gap: 0.5rem; }
+        .btn-descarga {
+            background: var(--u-color); color: #000; border: none;
+            padding: 0.45rem 1rem; font-family: 'Rajdhani'; font-weight: bold; font-size: 0.8rem;
+            letter-spacing: 1px; text-transform: uppercase; text-decoration: none; cursor: pointer;
+            clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+            transition: all 0.2s;
+        }
+        .btn-descarga:hover { filter: brightness(1.15); box-shadow: 0 0 14px var(--u-color); }
+
+        /* Reflexión complementaria */
+        .reflexion-complementaria { margin-top: 1.6rem; }
+        .reflexion-kicker { font-family: 'Rajdhani'; font-weight: bold; font-size: 0.95rem; letter-spacing: 1px; color: var(--text-main); text-transform: uppercase; margin-bottom: 0.2rem; }
+        .reflexion-nota { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.9rem; }
+        .reflexion-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+        @media (min-width: 760px) { .reflexion-grid { grid-template-columns: 1fr 1fr; } }
+        .reflexion-card {
+            background: rgba(13, 20, 34, 0.85); border: 1px solid var(--border-soft);
+            border-left: 2px solid var(--u-color); padding: 1rem 1.15rem;
+        }
+        .reflexion-card-titulo { font-family: 'Fira Code'; font-size: 0.7rem; letter-spacing: 1.5px; color: var(--u1-color); text-transform: uppercase; margin-bottom: 0.45rem; }
+        .reflexion-card-texto { font-size: 0.9rem; color: var(--text-muted); line-height: 1.55; }
+
+        /* =========================================
+           ÍNDICE ESTILO TABLA TÉCNICA
+           ========================================= */
+        .indice-panel {
+            background: linear-gradient(160deg, #0B1222, #080D18);
+            border: 1px solid rgba(0, 255, 204, 0.25);
+            padding: 1.4rem;
+            clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+            overflow-x: auto;
+        }
+        .indice-tabla { width: 100%; border-collapse: collapse; min-width: 720px; }
+        .indice-tabla thead th {
+            font-family: 'Fira Code'; font-size: 0.68rem; letter-spacing: 1.4px; color: var(--u1-color);
+            text-align: left; padding: 0.55rem 0.7rem; border-bottom: 1px solid rgba(0,255,204,0.25);
+            text-transform: uppercase; white-space: nowrap;
+        }
+        .fila-unidad td {
+            background: rgba(0, 255, 204, 0.08);
+            color: var(--u1-color); font-family: 'Fira Code'; font-size: 0.74rem; font-weight: bold;
+            letter-spacing: 1px; padding: 0.65rem 0.7rem; text-transform: uppercase;
+            border-top: 1px solid rgba(0,255,204,0.2); border-bottom: 1px solid rgba(0,255,204,0.2);
+        }
+        .fila-semana td { padding: 0.75rem 0.7rem; border-bottom: 1px solid rgba(255,255,255,0.06); vertical-align: middle; font-size: 0.84rem; }
+        .fila-semana:hover td { background: rgba(255,255,255,0.02); }
+
+        .codigo-box {
+            display: inline-block; font-family: 'Fira Code'; font-size: 0.74rem; font-weight: bold;
+            padding: 0.28rem 0.55rem; border: 1px solid var(--color-fila, var(--u1-color));
+            color: var(--color-fila, var(--u1-color)); background: rgba(0,0,0,0.25); white-space: nowrap;
+        }
+        .col-semana { color: var(--text-main); font-weight: 600; white-space: nowrap; }
+        .col-tema { color: var(--text-main); line-height: 1.35; padding-right: 0.8rem; }
+        .col-herramientas { font-family: 'Fira Code'; font-size: 0.72rem; color: var(--text-muted); line-height: 1.55; }
+        .estado-tag { font-family: 'Fira Code'; font-size: 0.7rem; font-weight: bold; letter-spacing: 0.8px; white-space: nowrap; }
+        .estado-tag.disponible { color: #A3E635; }
+        .estado-tag.por-completar { color: var(--accent-secondary); }
+        .estado-tag.bloqueado { color: var(--text-muted); }
+
+        .btn-ver-evidencia {
+            display: inline-block; background: linear-gradient(135deg, #8CF5FF, #D8FBFF); color: #04111F;
+            border: none; padding: 0.5rem 0.9rem; font-family: 'Rajdhani'; font-weight: 700;
+            font-size: 0.78rem; letter-spacing: 0.8px; text-transform: uppercase; cursor: pointer;
+            clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px));
+            white-space: nowrap; transition: transform 0.15s, filter 0.15s;
+        }
+        .btn-ver-evidencia:hover { filter: brightness(1.08); transform: translateY(-1px); }
+        .btn-ver-evidencia.bloqueado-btn { background: rgba(255,255,255,0.08); color: var(--text-muted); cursor: not-allowed; }
+
+        /* ===== REFLEXIÓN FINAL ===== */
+        .pregunta-bloque { margin-bottom: 1.8rem; }
+        .pregunta-titulo { font-family: 'Rajdhani'; color: var(--u1-color); font-size: 1.15rem; margin-bottom: 0.5rem; }
+        .pregunta-texto { font-size: 0.95rem; color: var(--text-main); margin-bottom: 0.6rem; line-height: 1.5; }
+        .respuesta-pendiente { background: rgba(255,255,255,0.02); border-left: 3px solid var(--accent-secondary); padding: 1rem; color: var(--accent-secondary); font-style: italic; font-family: 'Fira Code'; font-size: 0.9rem; }
+
+        .semana-detalle { background: linear-gradient(145deg, #111827, #0a0f1a); border: 1px solid var(--u-color, var(--u1-color)); padding: 2.2rem; box-shadow: 0 0 30px rgba(0,0,0,0.8); clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px); }
+        .semana-id { font-family: 'Fira Code'; color: var(--accent-secondary); font-weight: bold; font-size: 1rem; border: 1px solid var(--accent-secondary); padding: 0.2rem 0.8rem; display: inline-block; }
+        .semana-titulo { font-family: 'Rajdhani'; font-size: 2.2rem; color: var(--text-main); margin: 0.8rem 0 1rem; }
+        .semana-titulo span { color: var(--u-color, var(--u1-color)); }
+
+        #toast { visibility: hidden; min-width: 250px; background-color: var(--accent-secondary); color: #000; text-align: center; border-radius: 2px; padding: 16px; position: fixed; z-index: 10; left: 50%; bottom: 30px; transform: translateX(-50%); font-weight: bold; font-family: 'Rajdhani'; }
+        #toast.show { visibility: visible; animation: fadein 0.5s, fadeout 0.5s 2.5s; }
+        @keyframes fadein { from {bottom: 0; opacity: 0;} to {bottom: 30px; opacity: 1;} }
+        @keyframes fadeout { from {bottom: 30px; opacity: 1;} to {bottom: 0; opacity: 0;} }
+
+        @media (max-width: 600px) {
+            body { padding: 0 1rem 1rem; }
+            .portada-titulo { font-size: 2rem; }
+            .topbar { justify-content: center; text-align: center; }
+            .detalle-h1 { font-size: 1.55rem; }
+            .semana-detalle { padding: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="toast">Nivel en proceso / Próximamente</div>
+
+    <!-- BARRA SUPERIOR -->
+    <header class="topbar">
+        <div class="topbar-logo">
+            <div class="logo-cuadro">UAI</div>
+            <span>PORTAFOLIO · ITD</span>
+        </div>
+        <nav class="topbar-nav">
+            <button id="nav-portada" class="activo" onclick="mostrarPantalla('pantalla-portada')">PORTADA</button>
+            <button id="nav-unidades" onclick="mostrarPantalla('pantalla-unidades')">UNIDADES</button>
+            <button id="nav-indice" onclick="abrirIndice()">ÍNDICE</button>
+            <button id="nav-reflexion" onclick="mostrarPantalla('pantalla-reflexion-final')">REFLEXIÓN FINAL</button>
+        </nav>
+    </header>
+
+    <!-- PANTALLA 1: PORTADA -->
+    <div id="pantalla-portada" class="app-container active">
+        <div class="portada-hero">
+            <div>
+                <div class="badge-estado">NIVEL EN PROCESO / PRÓXIMAMENTE</div>
+                <div class="portada-facultad">FACULTAD DE INGENIERÍA, CIENCIAS Y ADMINISTRACIÓN</div>
+                <h1 class="portada-titulo">PORTAFOLIO DE EVIDENCIAS</h1>
+                <div class="portada-subtitulo">Informática para la Toma de Decisiones</div>
+
+                <div class="datos-caja">
+                    <p>> UNIVERSIDAD: <span>Universidad Autónoma de ICA</span></p>
+                    <p>> PROGRAMA DE ESTUDIOS: <span>Ingeniería de Sistemas</span></p>
+                    <p>> ASIGNATURA: <span>Informática para la Toma de Decisiones</span></p>
+                    <p>> CICLO: <span>IV</span></p>
+                    <p>> PERIODO ACADÉMICO: <span>2026-II</span></p>
+                    <p>> TÍTULO DEL PORTAFOLIO: <span>Portafolio de Evidencias de Laboratorio</span></p>
+                    <p>> ESTUDIANTE: <span>EDSON EDER ANICAMA LÉVANO</span></p>
+                    <p>> DOCENTE: <span>MG. JOSÉ ANDRÉS VALLE FUENTES</span></p>
+                </div>
+
+                <div class="portada-botones">
+                    <button class="btn-iniciar" onclick="mostrarPantalla('pantalla-unidades')">INICIAR SISTEMA</button>
+                    <button class="btn-secundario" onclick="abrirIndice()">VER ÍNDICE</button>
+                    <button class="btn-secundario" onclick="mostrarPantalla('pantalla-reflexion-final')">REFLEXIÓN FINAL</button>
+                </div>
+
+                <div class="progreso-wrap">
+                    <div class="progreso-label"><span>Sesiones con evidencia completa</span><strong id="progreso-txt">5 / 14</strong></div>
+                    <div class="progreso-barra"><div class="progreso-fill" id="progreso-fill" style="width:35.7%"></div></div>
+                </div>
+            </div>
+
+            <aside class="foto-panel">
+                <img src="assets/foto-autor.jpg" alt="Foto del estudiante" onerror="this.style.display='none'">
+                <div class="foto-nombre">EDSON EDER ANICAMA LÉVANO</div>
+                <div class="foto-rol">Estudiante · Ingeniería de Sistemas · IV ciclo</div>
+            </aside>
+        </div>
+
+        <div class="intro-bloque">
+            <div class="intro-kicker">INTRODUCCIÓN</div>
+            <h3>PROPÓSITO DEL PORTAFOLIO</h3>
+            <p>El presente portafolio reúne las evidencias de las actividades de laboratorio desarrolladas en la asignatura Informática para la Toma de Decisiones, correspondiente al cuarto ciclo de la carrera de Ingeniería de Sistemas en la Universidad Autónoma de ICA, con cierre en la semana 14 del ciclo académico. Su propósito no es únicamente compilar archivos, sino evidenciar el proceso de aprendizaje, los logros alcanzados y las dificultades superadas a lo largo de las sesiones.</p>
+            <p>La asignatura resulta relevante para la formación del ingeniero de sistemas porque proporciona los fundamentos teóricos y prácticos para el análisis de datos y la toma de decisiones informadas, competencia transversal a cualquier proyecto o actividad profesional. En este sentido, el portafolio no solo documenta el dominio de herramientas como Excel, sino también la capacidad de interpretar información y sustentar decisiones.</p>
+            <p>El sitio web organiza el contenido en tres unidades, cada una con sus respectivas semanas. Cada evidencia incluye su descripción, el archivo de soporte (Excel), la reflexión sobre lo aprendido y las dificultades enfrentadas. La navegación se diseñó como una experiencia interactiva por franjas y tarjetas, lo que facilita el recorrido del lector y refuerza el carácter progresivo del aprendizaje.</p>
+        </div>
+    </div>
+
+    <!-- PANTALLA 2: UNIDADES -->
+    <div id="pantalla-unidades" class="app-container">
+        <button class="btn-volver" onclick="mostrarPantalla('pantalla-portada')">← Volver a Portada</button>
+        <h1 style="font-family: 'Rajdhani'; color: white; margin-bottom: 2rem; font-size: 2rem;">SELECCIONA UNA UNIDAD</h1>
+        <div class="unidades-grid">
+            <div class="unidad-panel u1" onclick="abrirUnidad(1)">
+                <div class="unidad-info"><h2>Unidad 1</h2><p>Introducción a las herramientas informáticas y a la Hoja de Cálculo Excel.</p></div>
+                <div class="unidad-id">[ 01 ]</div>
+            </div>
+            <div class="unidad-panel u2" onclick="abrirUnidad(2)">
+                <div class="unidad-info"><h2>Unidad 2</h2><p>Funciones para la administración y análisis de datos en Excel.</p></div>
+                <div class="unidad-id">[ 02 ]</div>
+            </div>
+            <div class="unidad-panel u3" onclick="abrirUnidad(3)">
+                <div class="unidad-info"><h2>Unidad 3</h2><p>Herramientas para la toma de decisiones.</p></div>
+                <div class="unidad-id">[ 03 ]</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PANTALLA 3: SEMANAS -->
+    <div id="pantalla-semanas" class="app-container">
+        <button class="btn-volver" onclick="mostrarPantalla('pantalla-unidades')">← Volver a Unidades</button>
+        <h1 id="titulo-unidad" style="font-family: 'Rajdhani'; color: white; margin-bottom: 1rem; font-size: 2rem;">UNIDAD 1: SEMANAS</h1>
+        <p id="desc-unidad" style="color: var(--text-muted); margin-bottom: 2rem;">Selecciona un nivel para ver la evidencia.</p>
+        <div class="semanas-grid" id="grid-semanas"></div>
+    </div>
+
+    <!-- PANTALLA 4: DETALLE -->
+    <div id="pantalla-detalle" class="app-container">
+        <button class="btn-volver" onclick="volverASemanas()">← Volver a Unidad</button>
+        <div class="detalle-wrap" id="detalle-contenido"></div>
+    </div>
+
+    <!-- PANTALLA 5: ÍNDICE -->
+    <div id="pantalla-indice" class="app-container">
+        <button class="btn-volver" onclick="mostrarPantalla('pantalla-portada')">← Volver a Portada</button>
+        <h1 style="font-family: 'Rajdhani'; color: var(--u1-color); margin-bottom: 0.4rem; font-size: 2rem;">ÍNDICE DEL PORTAFOLIO</h1>
+        <p style="color: var(--text-muted); margin-bottom: 1.2rem;">Relación de las actividades organizadas por unidad y semana (rúbrica, sección 5).</p>
+        <div class="indice-panel">
+            <table class="indice-tabla" id="tabla-indice"></table>
+        </div>
+    </div>
+
+    <!-- PANTALLA 6: REFLEXIÓN FINAL -->
+    <div id="pantalla-reflexion-final" class="app-container">
+        <button class="btn-volver" onclick="mostrarPantalla('pantalla-portada')">← Volver a Portada</button>
+        <div class="semana-detalle" style="--u-color: var(--u1-color);">
+            <span class="semana-id">REFLEXIÓN FINAL</span>
+            <h1 class="semana-titulo" style="margin-top:1rem;">Reflexión <span>individual</span></h1>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Respuestas a las cuatro preguntas de la rúbrica (sección 5.4).</p>
+            <div id="reflexion-contenido"></div>
+        </div>
+    </div>
+
+    <script>
+        const UNIDADES = {
+            1: { titulo: 'UNIDAD 1 — INTRODUCCIÓN A LAS HERRAMIENTAS INFORMÁTICAS Y A LA HOJA DE CÁLCULO EXCEL', color: '#00FFCC' },
+            2: { titulo: 'UNIDAD 2 — FUNCIONES PARA LA ADMINISTRACIÓN Y ANÁLISIS DE DATOS EN EXCEL', color: '#00FF66' },
+            3: { titulo: 'UNIDAD 3 — HERRAMIENTAS PARA LA TOMA DE DECISIONES', color: '#FF5500' }
+        };
+
+        const coloresSemanas = {
+            1: '#00FFCC', 2: '#00E5FF', 3: '#00B3FF', 4: '#007BFF', 5: '#5C6BFF',
+            6: '#00FF66', 7: '#32FF00', 8: '#B3FF00', 9: '#FFE600', 10: '#FFB300',
+            11: '#FF5500', 12: '#FF0033', 13: '#D500F9', 14: '#8E24AA'
+        };
+
+        // MODELO DE DATOS ALINEADO A RÚBRICA 5.1
+        const datosSemanas = {
+            1: [
+                {
+                    id: 'U1-S1', num: '01',
+                    titulo: 'Organización y tratamiento de datos: tabla de ventas y gráficos',
+                    disponible: true, icon: '🖥️',
+                    archivo: 'Guia_Lab_01.xlsx', link: 'documentos/Guia_Lab_01.xlsx',
+                    capturas: [{ 
+                        src: 'assets/previews/Guia_Lab_01.jpg', 
+                        caption: 'Captura 1 · al-ventas-graficos.jpg' 
+                    }],
+                    objetivo: 'Organizar un conjunto de datos de ventas en una tabla de Excel correctamente estructurada, aplicar ordenamiento y filtrado, y representar los resultados con gráficos de columnas.',
+                    desarrollo: 'Se construyó la hoja «Ventas» con ocho productos (Laptop, Monitor, Impresora, Disco SSD, Memoria RAM, Teclado, Mouse y Webcam), registrando cantidad vendida y precio unitario. El importe de venta se calculó con una fórmula de multiplicación aplicada en toda la columna. Luego se aplicó formato de tabla con filtros, se ordenaron los registros y se insertaron dos gráficos de columnas —cantidad vendida e importe de venta— para comparar el desempeño de cada producto.',
+                    herramientas: ['Tabla de Excel con filtros', 'Fórmulas con referencias relativas', 'Ordenamiento de datos', 'Gráficos de columnas'],
+                    aprendizaje_aplicacion: 'Una tabla bien estructurada —encabezados únicos, un registro por fila y formatos consistentes— es la base de cualquier análisis: de ella dependen la exactitud de las fórmulas, la validez de los gráficos y la rapidez con que se localiza un dato. En Ingeniería de Sistemas ocurre lo mismo al diseñar bases de datos o preparar información para un reporte: si el dato de entrada está mal organizado, la decisión que se toma después también lo estará.',
+                    dificultad: 'Poder aplicar correctamente el formato de tabla y los filtros, así como seleccionar los datos correctos para los gráficos, fue un reto inicial. Sin embargo, la práctica constante permitió superar estas dificultades y comprender la importancia de la organización de datos.',
+                    competencia: 'CE1: Visualización de datos con gráficos y tablas dinámicas.'
+                },
+                {
+                    id: 'U1-S2', num: '02',
+                    titulo: 'Introducción a MS Excel con fórmulas y funciones básicas',
+                    disponible: true, icon: '📊',
+                    archivo: 'Guia_Lab_02.xlsx', link: 'documentos/Guia_Lab_02.xlsx',
+                    capturas: [
+                        { src: 'assets/previews/Guia_Lab_02.jpg', 
+                        caption: 'Captura 1 · hoja con funciones básicas' }
+                    ],
+                    objetivo: 'Aplicar la interfaz de Excel y las fórmulas y funciones básicas, resolviendo suma, promedio, máximo, mínimo y conteo.',
+                    desarrollo: 'Se construyó la tabla «Operaciones» con los datos de ventas de cinco productos (Laptop, Monitor, Impresora, Disco SSD y Memoria RAM). Se aplicaron fórmulas para calcular el total de ventas, el promedio de ventas por producto, el valor máximo y mínimo de ventas, y se utilizó la función CONTAR para determinar cuántos productos superaron un umbral de ventas específico. Asimismo se crearon hojas como «Parametros» y «Escenarios que son fundamentales para el proceso de la toma de decisiones y análisis de datos»',
+                    herramientas: ['SUMA', 'PROMEDIO', 'MAX', 'MIN', 'CONTAR'],
+                    aprendizaje_aplicacion: 'Emplear fórmulas y funciones básicas en Excel permite automatizar cálculos y obtener resultados precisos de manera eficiente. En la práctica profesional, esto se traduce en la capacidad de analizar grandes volúmenes de datos y tomar decisiones informadas basadas en resultados cuantitativos.',
+                    dificultad: 'La principal dificultad fue analizar en que momento y bajo que reglas se deben empear estas fórmulas de manera adecuada para obtener resultados correctos y confiables. La práctica constante y la revisión de los resultados ayudaron a superar estos desafíos.',
+                    competencia: 'CE1: Traza adecuadamente fórmulas y funciones en Excel para la toma de decisiones.'
+                },
+                {
+                    id: 'U1-S3', num: '03',
+                    titulo: 'Trabajando con datos y funciones condicionales',
+                    disponible: true, icon: '⚙️',
+                    archivo: 'Guia_Lab_03.xlsx', link: 'documentos/Guia_Lab_03.xlsx',
+                    capturas: [
+                        { src: 'assets/previews/Guia_Lab_03.jpg', 
+                        caption: 'Captura 1 · funciones condicionales' }
+                    ],
+                    objetivo: 'Gestionar el ingreso, modificación, eliminación y formato de datos, y aplicar funciones condicionales (SI, CONTAR.SI, SUMAR.SI, PROMEDIO.SI).',
+                    desarrollo: 'Se realizó una hoja con un listado de incidencias y una hoja con indicadores, los cuales se obtuvieron mediante funciones condicionales como SI, CONTAR.SI, SUMAR.SI y PROMEDIO.SI. Se aplicaron formatos condicionales para resaltar incidencias críticas y se configuraron validaciones de datos para asegurar la integridad de la información ingresada.',
+                    herramientas: ['Función SI', 'CONTAR.SI', 'SUMAR.SI', 'PROMEDIO.SI', 'Formato de datos'],
+                    aprendizaje_aplicacion: 'Aplicar funciones condicionales para automatizar cálculos y análisis de datos que permita tomar decisiones más rápidas y precisas. En el ámbito profesional, esto se traduce en la capacidad de identificar patrones, tendencias y áreas de mejora en los procesos de negocio.',
+                    dificultad: 'La principal dificultad fue reconocer que función condicional aplicar en cada caso y cómo estructurar correctamente las fórmulas para obtener resultados precisos. La práctica y la revisión de ejemplos ayudaron a superar estos desafíos.',
+                    competencia: 'CE1: Ingreso y modificación de datos en Excel.'
+                },
+                {
+                    id: 'U1-S4', num: '04',
+                    titulo: 'Gráficos estadísticos en Excel',
+                    disponible: true, icon: '📈',
+                    archivo: 'Guia_Lab_04.xlsx', link: 'documentos/Guia_Lab_04.xlsx',
+                    capturas: [
+                        { src: 'assets/previews/Guia_Lab_04.jpg', 
+                        caption: 'Captura 1 · gráfico estadístico' }
+                    ],
+                    objetivo: 'Elaborar hojas de cálculo simples para la resolución de problemas básicos utilizando gráficos estadísticos (selección de datos, formatos, diseños y tipos).',
+                    desarrollo: 'Se elaboraron distintas hojas con tablas de datos y sus respectivos gráficos estadísticos, incluyendo gráficos de columnas y líneas. Se aplicaron formatos y diseños personalizados para mejorar la presentación visual de los datos y facilitar la interpretación de la información.',
+                    herramientas: ['Gráficos de columnas', 'Gráficos de líneas', 'Selección de datos', 'Formatos y diseños de gráfico'],
+                    aprendizaje_aplicacion: 'Aprender a crear gráficos estadísticos en Excel permite visualizar datos de manera efectiva, facilitando la identificación de tendencias y patrones. En el ámbito profesional, esto es crucial para la presentación de informes y la toma de decisiones basada en datos.',
+                    dificultad: 'Una dificultad fue seleccionar correctamente los datos y elegir el tipo de gráfico más adecuado para representar la información. La práctica y la experimentación con diferentes tipos de gráficos ayudaron a superar estos desafíos.',
+                    competencia: 'CE1: Visualización de datos con gráficos y tablas dinámicas.'
+                },
+                {
+                    id: 'U1-S5', num: '05',
+                    titulo: 'Primera evalauación sumativa',
+                    disponible: true, icon: '📝',
+                    archivo: 'Examen_Parcial_01.xlsx', link: 'documentos/Examen_Parcial_01.xlsx',
+                    capturas: [
+                        { src: 'assets/previews/Examen_Parcial_01.jpg', 
+                        caption: 'Captura 1 · evaluación sumativa 1' }
+                    ],
+                    objetivo: 'Aplicar los conocimientos adquiridos en la unidad 1 mediante la resolución de ejercicios prácticos que involucren la organización de datos, el uso de fórmulas y funciones básicas, y la creación de gráficos estadísticos.',
+                    desarrollo: 'Se realizó un examen práctico que incluyó la creación de una hoja de cálculo con datos de ventas, la aplicación de fórmulas y funciones básicas para calcular totales y promedios, y la elaboración de gráficos estadísticos para representar visualmente los resultados obtenidos.',
+                    herramientas: ['Ordenar y filtrar', 'MAYUSC', 'MINUSC', 'IZQUIERDA', 'DERECHA', 'EXTRAE', 'ENCONTRAR', 'COINCIDIR', 'LARGO', 'CONCATENAR', 'Funciones lógicas'],
+                    aprendizaje_aplicacion: 'Aplicar de manera adecuada los conceptos y herramientas aprendidos en la unidad 1 permite consolidar el conocimiento y demostrar la capacidad de análisis y resolución de problemas. En el ámbito profesional, esto se traduce en la habilidad para manejar datos de manera eficiente y tomar decisiones informadas basadas en resultados cuantitativos.',
+                    dificultad: 'La principal dificultad fue reconocer que herramientas y funciones aplicar en cada parte del examen y cómo estructurar correctamente las fórmulas para obtener resultados precisos. La práctica constante y la revisión de los resultados ayudaron a superar estos desafíos.',
+                    competencia: 'CE1: Fórmulas y funciones en Excel para toma de decisiones.'
+                }
+            ],
+            2: [
+                {
+                    id: 'U2-S6', num: '06',
+                    titulo: 'Validación de datos y funciones condicionales',
+                    disponible: true, icon: '🛡️',
+                    archivo: 'Guia_Lab_06.xlsx', link: 'documentos/Guia_Lab_06.xlsx',
+                    capturas: [
+                        { src: 'assets/previews/Guia_Lab_06.jpg', 
+                        caption: 'Captura 1 · validación de datos' }
+                    ],
+                    objetivo: 'Elaborar un registro de datos utilizando validación de datos y funciones condicionales (CONTAR.SI.CONJUNTO, SUMAR.SI.CONJUNTO, PROMEDIO.SI.CONJUNTO) para la administración y análisis de datos.',
+                    desarrollo: 'Configurar una hoja con registros de incidencias y validar los datos ingresados mediante listas desplegables y reglas de validación. Se aplicaron funciones condicionales para contar, sumar y promediar incidencias según criterios específicos, permitiendo un análisis más detallado de la información.',
+                    herramientas: ['Validación de datos', 'Mensajes de entrada', 'Listas desplegables', 'CONTAR.SI.CONJUNTO', 'SUMAR.SI.CONJUNTO', 'PROMEDIO.SI.CONJUNTO'],
+                    aprendizaje_aplicacion: 'Aprender a aplicar validación de datos y funciones condicionales permite garantizar la integridad de la información y realizar análisis más precisos. En el ámbito profesional, esto se traduce en la capacidad de manejar grandes volúmenes de datos de manera eficiente y confiable.',
+                    dificultad: 'Una dificultad fue establecer los parametros correctos para la validación de datos y estructurar adecuadamente las funciones condicionales para obtener resultados precisos. La práctica y la revisión de ejemplos ayudaron a superar estos desafíos.',
+                    competencia: 'CE2: Uso correcto de funciones para validación, vinculación, análisis y consolidación de datos.'
+                },
+                {
+                    id: 'U2-S7', num: '07',
+                    titulo: 'Funciones de búsqueda de datos y referencias',
+                    disponible: true, icon: '🔍',
+                    archivo: 'Guia_Lab_07.xlsx', link: 'documentos/Guia_Lab_07.xlsx',
+                    capturas: [
+                        { src: 'assets/previews/Guia_Lab_07.jpg', caption: 'Captura 1 · búsqueda y referencia' }
+                    ],
+                    objetivo: 'Elaborar una base de datos utilizando funciones de búsqueda y referencia (BUSCARV, BUSCARH, INDICE, COINCIDIR) para su aplicación en la administración y análisis de datos.',
+                    desarrollo: 'Se eleaboró un registro de equipos y una hoja de consultas, aplicando funciones de búsqueda y referencia para localizar información específica dentro de otra hoja. Se utilizaron BUSCARV y BUSCARH para encontrar valores en tablas, mientras que INDICE y COINCIDIR permitieron obtener datos basados en criterios dinámicos.',
+                    herramientas: ['BUSCARV', 'BUSCARH', 'INDICE', 'COINCIDIR'],
+                    aprendizaje_aplicacion: 'Aprender a aplicar funciones de búsqueda y referencia permite localizar información de manera eficiente y realizar análisis más precisos. En el ámbito profesional, esto se traduce en la capacidad de consultar y obtener información de manera efectiva.',
+                    dificultad: 'Una dificultad fue entender cómo estructurar las funciones de búsqueda y referencia para obtener resultados precisos. Así como relacionar correctamente las funciones INDICE y COINCIDIR para obtener datos dinámicos.',
+                    competencia: 'CE2: Vinculación y análisis de datos en Excel.'
+                },
+                {
+                    id: 'U2-S8', num: '08',
+                    titulo: 'Funciones para el análisis de datos',
+                    disponible: true, icon: '📊',
+                    archivo: 'Guia_Lab_08.xlsx', link: 'documentos/Guia_Lab_08.xlsx',
+                    capturas: [
+                        { src: 'assets/previews/Guia_Lab_08.jpg', 
+                        caption: 'Captura 1 · análisis de datos' }
+                    ],
+                    objetivo: 'Aplicar funciones y herramientas de análisis de datos: estadísticas descriptivas, ordenar y filtrar, ordenar por lista personalizada, filtrar un rango de datos y eliminar filtros.',
+                    desarrollo: 'Se elaboro una hoja con registros de incidencias y se aplicaron funciones de ordenamiento y filtrado para analizar los datos. Se utilizaron estadísticas descriptivas para resumir la información, se ordenaron los registros según criterios específicos y se aplicaron filtros avanzados para aislar conjuntos de datos relevantes.',
+                    herramientas: ['Estadísticas descriptivas', 'Ordenar y filtrar', 'Lista personalizada', 'Filtros avanzados'],
+                    aprendizaje_aplicacion: 'Ordenar y filtrar datos permite identificar patrones y tendencias, facilitando la toma de decisiones basada en información precisa. En el ámbito profesional, esto se traduce en la capacidad de analizar grandes volúmenes de datos y extraer conclusiones significativas.',
+                    dificultad: 'La principal dificultad fue aplicar correctamente el filtrado avanzado y las estadísticas descriptivas para obtener resultados precisos.',
+                    competencia: 'CE2: Análisis y consolidación de datos en Excel.'
+                },
+                {
+                    id: 'U2-S9', num: '09',
+                    titulo: 'Esquemas, subtotales y tablas dinámicas',
+                    disponible: true, icon: '🗂️',
+                    archivo: 'Guia_Lab_09.xlsx', link: 'documentos/Guia_Lab_09.xlsx',
+                    capturas: [
+                        { src: 'assets/previews/Guia_Lab_09.jpg', 
+                        caption: 'Captura 1 · esquemas, subtotales y tablas dinámicas' }
+                    ],
+                    objetivo: 'Elaborar esquemas, subtotales y tablas dinámicas utilizando una base de datos para la toma de decisiones.',
+                    desarrollo: 'Se elaboró una tabla de datos en las que se aplicaron esquemas para organizar la información jerárquicamente, se calcularon subtotales para resumir los datos y se crearon tablas dinámicas para analizar la información desde diferentes perspectivas. Esto permitió identificar tendencias y patrones relevantes para la toma de decisiones.',
+                    herramientas: ['Esquemas', 'Autoesquemas', 'Subtotales', 'Subtotales anidados', 'Tablas dinámicas'],
+                    aprendizaje_aplicacion: 'Aprender a utilizar esquemas, subtotales y tablas dinámicas permite resumir y analizar grandes volúmenes de datos de manera eficiente. En el ámbito profesional, esto se traduce en la capacidad de generar informes y presentaciones basadas en datos precisos y relevantes para la toma de decisiones.',
+                    dificultad: 'La dificultad al momento de desarrollar las actividades, fue el momento de aplicar los esquemas y subtotales correctamente, para poder obtener resultados precisos y confiables.',
+                    competencia: 'CE2: Análisis y consolidación de datos en Excel.'
+                },
+                {
+                    id: 'U2-S10', num: '10',
+                    titulo: 'Segunda evaluación sumativa',
+                    disponible: true, icon: '📉',
+                    archivo: 'Examen_Parcial_02.xlsx', link: 'documentos/Examen_Parcial_02.xlsx',
+                    capturas: [
+                        { src: 'assets/previews/Examen_Parcial_02.jpg', 
+                        caption: 'Captura 1 · segunda evaluación sumativa' }
+                    ],
+                    objetivo: 'Aplicar los conocimientos adquiridos en la unidad 2 mediante la resolución de ejercicios prácticos que involucren la validación de datos, funciones condicionales, búsqueda y referencia, análisis de datos y tablas dinámicas.',
+                    desarrollo: 'Se efectuó el examen práctico refrente a un caso de registro de incidencias, aplicando validación de datos, funciones condicionales, búsqueda y referencia, análisis de datos y tablas dinámicas para obtener resultados precisos y confiables. Se realizaron cálculos y análisis para identificar patrones y tendencias en los datos, facilitando la toma de decisiones informadas.',
+                    herramientas: ['Correlación', 'Regresión', 'Tablas de sensibilidad', 'Administrador de escenarios', 'Gráficos personalizados'],
+                    aprendizaje_aplicacion: 'Aplicar de manera adecuada los conceptos y herramientas aprendidos en la unidad 2 permite consolidar el conocimiento y demostrar la capacidad de análisis y resolución de problemas. En el ámbito profesional, esto se traduce en la habilidad para manejar datos de manera eficiente y tomar decisiones informadas basadas en resultados cuantitativos.',
+                    dificultad: 'La dificultad al momento de desarrollar esta evaluación, fue al momento de aplicar las funciones y herramientas de análisis de datos correctamente, para poder obtener resultados precisos y confiables.',
+                    competencia: 'CE2: Análisis y consolidación de datos en Excel.'
+                }
+            ],
+            3: [
+                {
+                    id: 'U3-S11', num: '11',
+                    titulo: 'Técnicas de toma de decisiones: análisis costo-beneficio y árboles de decisión',
+                    disponible: false, icon: '🌳',
+                    archivo: 'Guia_Lab_11.xlsx', link: 'documentos/Guia_Lab_11.xlsx',
+                    capturas: [
+                        { src: 'assets/previews/Guia_Lab_11.jpg', caption: 'Captura 1 · árbol de decisión' }
+                    ],
+                    objetivo: 'Aplicar técnicas de análisis de sensibilidad y escenarios en Excel para evaluar la incertidumbre en la toma de decisiones.',
+                    desarrollo: '[CONFIRMAR — 2-4 líneas: qué alternativas evaluaste y cómo calculaste el costo-beneficio]',
+                    herramientas: ['Análisis costo-beneficio', 'Árboles de decisión', 'Análisis de sensibilidad', 'Escenarios'],
+                    aprendizaje_aplicacion: '[CONFIRMAR — 2-4 líneas]',
+                    dificultad: '[CONFIRMAR]',
+                    competencia: 'CE3: Genera árboles de decisión, Solver y Goal Seek.'
+                },
+                {
+                    id: 'U3-S12', num: '12', titulo: 'Análisis de riesgos, simulaciones y optimización', disponible: false,
+                    archivo: 'Guia_Lab_12.xlsx', link: 'documentos/Guia_Lab_12.xlsx', capturas: [],
+                    objetivo: '[CONFIRMAR]', desarrollo: '[CONFIRMAR]', herramientas: ['[CONFIRMAR]'],
+                    aprendizaje_aplicacion: '[CONFIRMAR]', dificultad: '[CONFIRMAR]', competencia: 'CE3'
+                },
+                {
+                    id: 'U3-S13', num: '13', titulo: 'Herramientas avanzadas de Excel: Solver', disponible: false,
+                    archivo: 'Guia_Lab_13.xlsx', link: 'documentos/Guia_Lab_13.xlsx', capturas: [],
+                    objetivo: '[CONFIRMAR]', desarrollo: '[CONFIRMAR]', herramientas: ['[CONFIRMAR]'],
+                    aprendizaje_aplicacion: '[CONFIRMAR]', dificultad: '[CONFIRMAR]', competencia: 'CE3'
+                },
+                {
+                    id: 'U3-S14', num: '14', titulo: 'Análisis de casos con Power BI y/o Solver', disponible: false,
+                    archivo: 'Guia_Lab_14.xlsx', link: 'documentos/Guia_Lab_14.xlsx', capturas: [],
+                    objetivo: '[CONFIRMAR]', desarrollo: '[CONFIRMAR]', herramientas: ['[CONFIRMAR]'],
+                    aprendizaje_aplicacion: '[CONFIRMAR]', dificultad: '[CONFIRMAR]', competencia: 'CE3'
+                }
+            ]
+        };
+
+        const reflexionFinal = [
+            { titulo: 'Pregunta 1', texto: '¿Qué competencias técnicas y analíticas he desarrollado durante la asignatura?' },
+            { titulo: 'Pregunta 2', texto: '¿Cuál fue la actividad que representó mi mayor desafío y cómo logré resolverla?' },
+            { titulo: 'Pregunta 3', texto: '¿Cómo puedo aplicar las herramientas aprendidas en la solución de problemas propios de la Ingeniería de Sistemas?' },
+            { titulo: 'Pregunta 4', texto: '¿Qué limitaciones identifico en mi aprendizaje y qué acciones realizaré para superarlas?' }
+        ];
+
+        let unidadActual = 1;
+
+        function actualizarNav(idActivo) {
+            document.querySelectorAll('.topbar-nav button').forEach(b => b.classList.remove('activo'));
+            const btn = document.getElementById(idActivo);
+            if (btn) btn.classList.add('activo');
+        }
+
+        function mostrarPantalla(idPantalla) {
+            document.querySelectorAll('.app-container').forEach(p => p.classList.remove('active'));
+            document.getElementById(idPantalla).classList.add('active');
+            const mapa = {
+                'pantalla-portada': 'nav-portada',
+                'pantalla-unidades': 'nav-unidades',
+                'pantalla-indice': 'nav-indice',
+                'pantalla-reflexion-final': 'nav-reflexion'
+            };
+            if (mapa[idPantalla]) actualizarNav(mapa[idPantalla]);
+            window.scrollTo(0, 0);
+        }
+
+        function abrirUnidad(numUnidad) {
+            unidadActual = numUnidad;
+            const grid = document.getElementById('grid-semanas');
+            grid.innerHTML = '';
+            const colorUnidadTitulo = UNIDADES[numUnidad].color;
+            document.getElementById('titulo-unidad').innerText = `UNIDAD ${numUnidad}: SEMANAS`;
+            document.getElementById('titulo-unidad').style.color = colorUnidadTitulo;
+            document.getElementById('desc-unidad').innerText = UNIDADES[numUnidad].titulo;
+
+            datosSemanas[numUnidad].forEach(semana => {
+                const card = document.createElement('div');
+                card.className = `nivel-card ${semana.disponible ? 'disponible' : 'bloqueado'}`;
+                const numSemana = parseInt(semana.num);
+                const colorSemana = coloresSemanas[numSemana];
+                card.style.setProperty('--color-semana', colorSemana);
+                if (semana.disponible) {
+                    card.innerHTML = `<div class="nivel-numero">${semana.num}</div><div class="nivel-titulo">${semana.titulo}</div>`;
+                    card.onclick = () => abrirDetalleSemana(semana, colorSemana);
+                } else {
+                    card.innerHTML = `<div class="nivel-numero">${semana.num}</div><div class="nivel-icono">🔒</div><div class="nivel-titulo">Bloqueado</div>`;
+                    card.onclick = () => mostrarToast();
+                }
+                grid.appendChild(card);
+            });
+            mostrarPantalla('pantalla-semanas');
+            actualizarNav('nav-unidades');
+        }
+
+        function esPendiente(valor) {
+            return !valor || (Array.isArray(valor) && valor[0] === '[PENDIENTE]');
+        }
+
+        function renderTexto(valor) {
+            if (esPendiente(valor)) return `<span class="pendiente">[PENDIENTE]</span>`;
+            return valor;
+        }
+
+        function semillaPendiente(s) {
+            return esPendiente(s.objetivo) || esPendiente(s.desarrollo) || esPendiente(s.herramientas) || esPendiente(s.aprendizaje_aplicacion);
+        }
+
+        function estadoSemana(s) {
+            if (!s.disponible) return 'BLOQUEADO';
+            return semillaPendiente(s) ? 'POR COMPLETAR' : 'DISPONIBLE';
+        }
+
+        function renderHerramientas(herramientas) {
+            if (esPendiente(herramientas)) {
+                return `<span class="pendiente">[PENDIENTE]</span>`;
+            }
+            return `<div class="chips">` + herramientas.map(h => `<span class="chip">${h}</span>`).join('') + `</div>`;
+        }
+
+        function renderCapturas(semana) {
+            const lista = (semana.capturas && semana.capturas.length) ? semana.capturas : [];
+            if (!lista.length) return `<div class="capturas-grid"><div class="captura-placeholder">[PENDIENTE — capturas representativas]</div></div>`;
+            return `<div class="capturas-grid">` + lista.map(item => {
+                if (typeof item === 'string') {
+                    return `<div class="captura-item"><img src="${item}" alt="Captura de ${semana.titulo}" onerror="this.parentElement.innerHTML='<div class=\\'captura-placeholder\\'>[Imagen no encontrada]</div>'"></div>`;
+                }
+                return `<div class="captura-item">
+                    <img src="${item.src}" alt="Captura de ${semana.titulo}" onerror="this.parentElement.innerHTML='<div class=\\'captura-placeholder\\'>[Imagen no encontrada]</div>'">
+                    ${item.caption ? `<div class="captura-caption">${item.caption}</div>` : ''}
+                </div>`;
+            }).join('') + `</div>`;
+        }
+
+        function abrirDetalleSemana(semana, colorSemana) {
+            const detalle = document.getElementById('detalle-contenido');
+            detalle.style.setProperty('--u-color', colorSemana);
+
+            const unidadId = semana.id.substring(0, 2);
+            const numSemana = parseInt(semana.num, 10);
+            const estado = estadoSemana(semana);
+            const estadoClase = estado === 'DISPONIBLE' ? 'completo' : (estado === 'POR COMPLETAR' ? 'pendiente' : '');
+            const unidadTitulo = (UNIDADES[numSemana <= 5 ? 1 : (numSemana <= 10 ? 2 : 3)] || UNIDADES[1]).titulo;
+
+            detalle.innerHTML = `
+                <div class="detalle-badge ${estadoClase}">${semana.id} · SEMANA ${semana.num} · ${estado}</div>
+                <h1 class="detalle-h1">${semana.titulo}</h1>
+                <div class="detalle-sub">${unidadTitulo}</div>
+
+                <div class="bento-grid">
+                    <!-- 01 + 02: Semana/Sesión y Tema -->
+                    <div class="bento-card bento-span-2">
+                        <div class="bento-label">01 · SEMANA / SESIÓN</div>
+                        <div class="bento-subcampo">
+                            <span class="bento-mini-tag">IDENTIFICADOR</span>
+                            <div class="bento-valor">${semana.id} — Semana ${semana.num} (Sesión ${semana.num})</div>
+                        </div>
+                        <div class="bento-subcampo">
+                            <div class="bento-label" style="margin-bottom:0.35rem;">02 · TEMA</div>
+                            <div class="bento-valor">${semana.titulo}</div>
+                        </div>
+                    </div>
+
+                    <!-- 03: Objetivo -->
+                    <div class="bento-card bento-span-2">
+                        <div class="bento-label">03 · OBJETIVO</div>
+                        <div class="bento-valor justificado">${renderTexto(semana.objetivo)}</div>
+                    </div>
+
+                    <!-- 04: Desarrollo -->
+                    <div class="bento-card bento-span-2">
+                        <div class="bento-label">04 · DESARROLLO</div>
+                        <div class="bento-valor justificado">${renderTexto(semana.desarrollo)}</div>
+                    </div>
+
+                    <!-- 05: Herramientas -->
+                    <div class="bento-card bento-span-2">
+                        <div class="bento-label">05 · HERRAMIENTAS APLICADAS</div>
+                        <div class="bento-valor">${renderHerramientas(semana.herramientas)}</div>
+                    </div>
+
+                    <!-- 06: Evidencia / Capturas -->
+                    <div class="bento-card bento-span-2">
+                        <div class="bento-label">06 · EVIDENCIA (CAPTURAS REPRESENTATIVAS)</div>
+                        ${renderCapturas(semana)}
+                    </div>
+
+                    <!-- 07: Aprendizaje y aplicación -->
+                    <div class="bento-card">
+                        <div class="bento-label">07 · APRENDIZAJE Y APLICACIÓN</div>
+                        <div class="bento-valor justificado">${renderTexto(semana.aprendizaje_aplicacion)}</div>
+                    </div>
+
+                    <!-- 08: Archivo de trabajo -->
+                    <div class="bento-card">
+                        <div class="bento-label">08 · ARCHIVO DE TRABAJO</div>
+                        <div class="archivo-bento">
+                            <span class="archivo-nombre">📊 ${semana.archivo || '[PENDIENTE]'}</span>
+                            <a href="${semana.link || '#'}" download class="btn-descarga">Descargar ${semana.archivo || 'archivo'}</a>
+                        </div>
+                        <div style="font-size:0.78rem; color:var(--text-muted); line-height:1.45;">
+                            Archivo Excel original editable con fórmulas, funciones y configuraciones conservadas para verificación.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reflexion-complementaria">
+                    <div class="reflexion-kicker">REFLEXIÓN COMPLEMENTARIA</div>
+                    <div class="reflexion-nota">Tarjetas adicionales de reflexión (no forman parte de «Aprendizaje y aplicación»).</div>
+                    <div class="reflexion-grid">
+                        <div class="reflexion-card">
+                            <div class="reflexion-card-titulo">DIFICULTAD ENCONTRADA</div>
+                            <div class="reflexion-card-texto">${renderTexto(semana.dificultad)}</div>
+                        </div>
+                        <div class="reflexion-card">
+                            <div class="reflexion-card-titulo">COMPETENCIA DESARROLLADA</div>
+                            <div class="reflexion-card-texto">${renderTexto(semana.competencia)}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            mostrarPantalla('pantalla-detalle');
+        }
+
+        function volverASemanas() { abrirUnidad(unidadActual); }
+
+        function abrirIndice() {
+            const tabla = document.getElementById('tabla-indice');
+            let html = `<thead><tr>
+                <th>CÓDIGO</th><th>SEMANA / SESIÓN</th><th>TEMA</th><th>HERRAMIENTAS APLICADAS</th><th>ESTADO</th><th></th>
+            </tr></thead><tbody>`;
+
+            for (let u = 1; u <= 3; u++) {
+                html += `<tr class="fila-unidad"><td colspan="6">${UNIDADES[u].titulo}</td></tr>`;
+                datosSemanas[u].forEach(s => {
+                    const num = parseInt(s.num, 10);
+                    const color = coloresSemanas[num] || UNIDADES[u].color;
+                    const estado = estadoSemana(s);
+                    const estadoClase = estado === 'DISPONIBLE' ? 'disponible' : (estado === 'POR COMPLETAR' ? 'por-completar' : 'bloqueado');
+                    const herramientasTexto = esPendiente(s.herramientas)
+                        ? '[PENDIENTE]'
+                        : s.herramientas.join(' · ');
+                    const temaTexto = s.titulo;
+                    const boton = s.disponible
+                        ? `<button class="btn-ver-evidencia" onclick="abrirDetalleSemana(datosSemanas[${u}].find(x=>x.id==='${s.id}'), coloresSemanas[${num}])">VER<br>EVIDENCIA</button>`
+                        : `<button class="btn-ver-evidencia bloqueado-btn" onclick="mostrarToast()">BLOQUEADO</button>`;
+
+                    html += `<tr class="fila-semana">
+                        <td><span class="codigo-box" style="--color-fila:${color}">${s.id}</span></td>
+                        <td class="col-semana">Semana ${s.num} · Sesión ${s.num}</td>
+                        <td class="col-tema">${temaTexto}</td>
+                        <td class="col-herramientas">${herramientasTexto}</td>
+                        <td><span class="estado-tag ${estadoClase}">${estado}</span></td>
+                        <td>${boton}</td>
+                    </tr>`;
+                });
+            }
+            html += `</tbody>`;
+            tabla.innerHTML = html;
+            mostrarPantalla('pantalla-indice');
+        }
+
+        function renderReflexionFinal() {
+            const cont = document.getElementById('reflexion-contenido');
+            cont.innerHTML = reflexionFinal.map(p => `
+                <div class="pregunta-bloque">
+                    <div class="pregunta-titulo">${p.titulo}</div>
+                    <div class="pregunta-texto">${p.texto}</div>
+                    <div class="respuesta-pendiente">[PENDIENTE — redactar respuesta personal]</div>
+                </div>
+            `).join('');
+        }
+
+        function actualizarProgreso() {
+            let total = 0, completas = 0;
+            for (let u = 1; u <= 3; u++) {
+                datosSemanas[u].forEach(s => {
+                    total++;
+                    if (s.disponible && !semillaPendiente(s)) completas++;
+                });
+            }
+            const pct = total ? (completas / total * 100) : 0;
+            const txt = document.getElementById('progreso-txt');
+            const fill = document.getElementById('progreso-fill');
+            if (txt) txt.textContent = `${completas} / ${total}`;
+            if (fill) fill.style.width = pct + '%';
+        }
+
+        function mostrarToast() {
+            const toast = document.getElementById("toast");
+            toast.className = "show";
+            setTimeout(() => { toast.className = toast.className.replace("show", ""); }, 3000);
+        }
+
+        renderReflexionFinal();
+        actualizarProgreso();
+    </script>
+</body>
+</html>
